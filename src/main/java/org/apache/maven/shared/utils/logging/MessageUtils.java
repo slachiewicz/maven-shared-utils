@@ -92,7 +92,7 @@ public class MessageUtils {
                 printStreamSetMode = printStream.getMethod("setMode", mode);
                 modeForce = enumConstant(mode, "Force");
                 modeStrip = enumConstant(mode, "Strip");
-                jansiConsole = true;
+                jansiConsole = printStream.isAssignableFrom(consoleOut.getReturnType());
             } catch (ReflectiveOperationException | LinkageError e) {
                 jansiConsole = false;
             }
